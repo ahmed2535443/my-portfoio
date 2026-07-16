@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل المطور - Portfolio Developer Guide</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 40px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            margin-bottom: 60px;
+        }
+        
+        .cover h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cover .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .cover .date {
+            margin-top: 30px;
+            opacity: 0.7;
+        }
+        
+        h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+        }
+        
+        h4 {
+            color: var(--text);
+            font-size: 1.1rem;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: var(--muted);
+        }
+        
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .card h4 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        
+        pre {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border: 1px solid var(--border);
+        }
+        
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #e6edf3;
+            font-size: 0.9rem;
+        }
+        
+        .keyword { color: #ff7b72; }
+        .string { color: #a5d6ff; }
+        .comment { color: #8b949e; }
+        .function { color: #d2a8ff; }
+        .variable { color: #ffa657; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border: 1px solid var(--border);
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: var(--card);
+        }
+        
+        .tip {
+            background: rgba(59, 130, 246, 0.1);
+            border-right: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .tip::before {
+            content: "💡 نصيحة: ";
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .warning {
+            background: rgba(234, 179, 8, 0.1);
+            border-right: 4px solid #eab308;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .warning::before {
+            content: "⚠️ تحذير: ";
+            font-weight: bold;
+            color: #eab308;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-right: 30px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            color: var(--muted);
+        }
+        
+        .emoji {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        
+        .section {
+            page-break-before: always;
+        }
+        
+        .toc {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .toc a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 20px;
+            }
+            
+            .cover {
+                background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            .card, pre, table, .tip, .warning {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cover Page -->
+        <div class="cover">
+            <h1>Portfolio Developer Guide</h1>
+            <p class="subtitle">دليل المطور - دورة تعليمية شاملة لبناء صفحة أعمال احترافية</p>
+            <p class="date">تم الإعداد في: يوليو 2026</p>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h3>📋 فهرس المحتويات</h3>
+            <ul>
+                <li><a href="#ch1">الفصل 1: مقدمة عن المشروع</a></li>
+                <li><a href="#ch2">الفصل 2: هيكل المشروع</a></li>
+                <li><a href="#ch3">الفصل 3: التقنيات بالتفصيل</a></li>
+                <li><a href="#ch4">الفصل 4: شرح المكونات</a></li>
+                <li><a href="#ch5">الفصل 5: CSS Variables والألوان</a></li>
+                <li><a href="#ch6">الفصل 6: الترجمة (i18n)</a></li>
+                <li><a href="#ch7">الفصل 7: Dark/Light Mode</a></li>
+                <li><a href="#ch8">الفصل 8: الأنيميشن</a></li>
+                <li><a href="#ch9">الفصل 9: SEO والأداء</a></li>
+                <li><a href="#ch10">الفصل 10: التخصيص</a></li>
+                <li><a href="#ch11">الفصل 11: حل المشاكل</a></li>
+                <li><a href="#ch12">الفصل 12: الموارد الإضافية</a></li>
+            </ul>
+        </div>
+
+        <!-- Chapter 1 -->
+        <div id="ch1" class="section">
+            <h2>الفصل 1: مقدمة عن المشروع</h2>
+            
+            <h3>ما هو هذا المشروع؟</h3>
+            <p>هذا المشروع هو <strong>صفحة أعمال احترافية</strong> (Portfolio) لمطور واجهات أمامية. تم بناؤه باستخدام أحدث التقنيات في 2026 مع تصميم Dark Mode احترافي ودعم اللغتين العربية والإنجليزية.</p>
+            
+            <h3>التقنيات المستخدمة</h3>
+            <table>
+                <tr>
+                    <th>التقنية</th>
+                    <th>الإصدار</th>
+                    <th>الاستخدام</th>
+                </tr>
+                <tr>
+                    <td>Next.js</td>
+                    <td>15.3.4</td>
+                    <td>Framework أساسي</td>
+                </tr>
+                <tr>
+                    <td>React</td>
+                    <td>19.0.0</td>
+                    <td>مكتبة الواجهات</td>
+                </tr>
+                <tr>
+                    <td>TypeScript</td>
+                    <td>5.x</td>
+                    <td>Type Safety</td>
+                </tr>
+                <tr>
+                    <td>Tailwind CSS</td>
+                    <td>3.4.x</td>
+                    <td>Styling</td>
+                </tr>
+                <tr>
+                    <td>Framer Motion</td>
+                    <td>11.x</td>
+                    <td>Animations</td>
+                </tr>
+                <tr>
+                    <td>next-themes</td>
+                    <td>0.4.x</td>
+                    <td>Dark/Light Mode</td>
+                </tr>
+                <tr>
+                    <td>Lucide React</td>
+                    <td>0.468.x</td>
+                    <td>Icons</td>
+                </tr>
+            </table>
+            
+            <h3>كيفية التشغيل</h3>
+            <pre><code># تثبيت التبعيات
+npm install
+
+# تشغيل المشروع
+npm run dev
+
+# فتح المتصفح
+http://localhost:3000</code></pre>
+        </div>
+
+        <!-- Chapter 2 -->
+        <div id="ch2" class="section">
+            <h2>الفصل 2: هيكل المشروع</h2>
+            
+            <div class="card">
+                <h4>📁 شجرة المجلدات</h4>
+                <pre><code>portfolio/
+├── public/images/          # الصور
+├── src/
+│   ├── app/
+│   │   ├── globals.css     # الأنماط العامة
+│   │   ├── layout.tsx      # التخطيط الرئيسي
+│   │   └── page.tsx        # الصفحة الرئيسية
+│   ├── components/         # المكونات
+│   │   ├── Navbar.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── AboutSection.tsx
+│   │   ├── WorkSection.tsx
+│   │   ├── SkillsSection.tsx
+│   │   ├── ContactSection.tsx
+│   │   └── ...
+│   └── messages/           # ملفات الترجمة
+│       ├── en.json
+│       └── ar.json
+└── package.json</code></pre>
+            </div>
+        </div>
+
+        <!-- Chapter 3 -->
+        <div id="ch3" class="section">
+            <h2>الفصل 3: التقنيات بالتفصيل</h2>
+            
+            <div class="card">
+                <h4>⚛️ Next.js 15</h4>
+                <p>Next.js هو React framework يوفر App Router و Server Components و Static Site Generation. نستخدمه لأدائه العالي ودعمه الممتاز لـ SEO.</p>
+            </div>
+            
+            <div class="card">
+                <h4>🎨 Tailwind CSS</h4>
+                <p>Utility-first CSS framework يسمح ببناء التصميم مباشرة في HTML باستخدام Classes.</p>
+                <pre><code>&lt;div className="bg-card rounded-2xl border p-6"&gt;
+  &lt;h2 className="text-2xl font-bold"&gt;عنوان&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+            
+            <div class="card">
+                <h4>🎬 Framer Motion</h4>
+                <p>مكتبة أنيميشن لـ React تدعم scroll animations و hover effects.</p>
+                <pre><code>&lt;motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+&gt;
+  المحتوى
+&lt;/motion.div&gt;</code></pre>
+            </div>
+            
+            <div class="card">
+                <h4>🌙 next-themes</h4>
+                <p>مكتبة لإدارة Dark/Light Mode مع حفظ التفضيلات.</p>
+                <pre><code>const { theme, setTheme } = useTheme();
+setTheme(theme === "dark" ? "light" : "dark");</code></pre>
+            </div>
+        </div>
+
+        <!-- Chapter 4 -->
+        <div id="ch4" class="section">
+            <h2>الفصل 4: شرح المكونات</h2>
+            
+            <div class="card">
+                <h4>📌 ThemeProvider.tsx</h4>
+                <p>يُلف التطبيق بمزود السمة للتحكم في Dark/Light Mode.</p>
+                <pre><code>&lt;NextThemesProvider
+  attribute="class"
+  defaultTheme="dark"
+  enableSystem
+&gt;
+  {children}
+&lt;/NextThemesProvider&gt;</code></pre>
+            </div>
+            
+            <div class="card">
+                <h4>🌐 I18nProvider.tsx</h4>
+                <p>يُوفر الترجمة للغتين العربية والإنجليزية.</p>
+                <pre><code>const { t, locale, setLocale } = useI18n();
+
+// استخدام الترجمة
+&lt;h1&gt;{t("hero.role")}&lt;/h1&gt;
+
+// تغيير اللغة
+setLocale("ar");</code></pre>
+            </div>
+            
+            <div class="card">
+                <h4>🖥️ HeroSection.tsx</h4>
+                <p>القسم الرئيسي يحتوي على Terminal Window و الصورة الشخصية و Typing Animation.</p>
+            </div>
+            
+            <div class="card">
+                <h4>💼 WorkSection.tsx</h4>
+                <p>يعرض المشاريع في شكل بطاقات مع صور وأوصاف وتقنيات مستخدمة.</p>
+            </div>
+            
+            <div class="card">
+                <h4>📊 SkillsSection.tsx</h4>
+                <p>يعرض المهارات مع أشرطة تقدم متحركة.</p>
+            </div>
+            
+            <div class="card">
+                <h4>📧 ContactSection.tsx</h4>
+                <p>يحتوي على نموذج تواصل و زرار واتساب و روابط السوشيال ميديا.</p>
+            </div>
+        </div>
+
+        <!-- Chapter 5 -->
+        <div id="ch5" class="section">
+            <h2>الفصل 5: CSS Variables والألوان</h2>
+            
+            <div class="card">
+                <h4>🎨 التعريف بالألوان</h4>
+                <pre><code>:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #f5f5f5;
+  --accent: #2563eb;
+  --muted: #525252;
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #111111;
+  --accent: #3b82f6;
+  --muted: #a1a1aa;
+}</code></pre>
+            </div>
+            
+            <div class="tip">
+                لتغيير الألوان، عدّل القيم في ملف globals.css
+            </div>
+        </div>
+
+        <!-- Chapter 6 -->
+        <div id="ch6" class="section">
+            <h2>الفصل 6: الترجمة (i18n)</h2>
+            
+            <div class="card">
+                <h4>📝 هيكل ملفات الترجمة</h4>
+                <pre><code>{
+  "nav": {
+    "about": "About",
+    "work": "Work"
+  },
+  "hero": {
+    "role": "Frontend Developer"
+  }
+}</code></pre>
+            </div>
+            
+            <div class="card">
+                <h4>🔧 كيفية الإضافة</h4>
+                <ol>
+                    <li>افتح src/messages/en.json</li>
+                    <li>أضف المفتاح الجديد</li>
+                    <li>افتح src/messages/ar.json</li>
+                    <li>أضف الترجمة العربية</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Chapter 7 -->
+        <div id="ch7" class="section">
+            <h2>الفصل 7: Dark/Light Mode</h2>
+            
+            <div class="card">
+                <h4>🌙 كيف يعمل next-themes</h4>
+                <ol>
+                    <li>يضيف class="dark" إلى عنصر html</li>
+                    <li>CSS Variables تتغير تلقائياً</li>
+                    <li>يحفظ التفضيل في localStorage</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h4>🎨 تخصيص الألوان</h4>
+                <pre><code>:root {
+  --new-color: #ff0000;
+}
+
+.dark {
+  --new-color: #00ff00;
+}
+
+// الاستخدام
+&lt;div className="bg-[var(--new-color)]"&gt;</code></pre>
+            </div>
+        </div>
+
+        <!-- Chapter 8 -->
+        <div id="ch8" class="section">
+            <h2>الفصل 8: الأنيميشن</h2>
+            
+            <div class="card">
+                <h4>🎬 أنواع الأنيميشن</h4>
+                
+                <h4>1. Scroll-triggered</h4>
+                <pre><code>&lt;motion.div
+  initial={{ opacity: 0, y: 30 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+&gt;</code></pre>
+                
+                <h4>2. Hover Effect</h4>
+                <pre><code>&lt;motion.button
+  whileHover={{ scale: 1.1 }}
+  whileTap={{ scale: 0.9 }}
+&gt;</code></pre>
+                
+                <h4>3. Infinite Animation</h4>
+                <pre><code>&lt;motion.div
+  animate={{ y: [0, 10, 0] }}
+  transition={{ duration: 2, repeat: Infinity }}
+&gt;</code></pre>
+            </div>
+        </div>
+
+        <!-- Chapter 9 -->
+        <div id="ch9" class="section">
+            <h2>الفصل 9: SEO والأداء</h2>
+            
+            <div class="card">
+                <h4>🔍 Meta Tags</h4>
+                <pre><code>export const metadata = {
+  title: "Portfolio | Frontend Developer",
+  description: "...",
+  openGraph: {
+    title: "...",
+    type: "website",
+  },
+};</code></pre>
+            </div>
+            
+            <div class="card">
+                <h4>⚡ نصائح الأداء</h4>
+                <ul>
+                    <li>استخدم next/image للصور</li>
+                    <li>فعّل Lazy Loading</li>
+                    <li>استخدم dynamic imports</li>
+                    <li>قلّل حجم JavaScript</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Chapter 10 -->
+        <div id="ch10" class="section">
+            <h2>الفصل 10: التخصيص</h2>
+            
+            <div class="card">
+                <h4>🖼️ تغيير الصورة الشخصية</h4>
+                <ol>
+                    <li>ضع صورتك في public/images/</li>
+                    <li>سمّها profile.png أو profile.svg</li>
+                    <li>عدّل HeroSection.tsx إذا لزم</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h4>🎨 تغيير الألوان</h4>
+                <ol>
+                    <li>افتح src/app/globals.css</li>
+                    <li>عدّل المتغيرات في :root و .dark</li>
+                </ol>
+            </div>
+            
+            <div class="card">
+                <h4>💼 إضافة مشروع جديد</h4>
+                <ol>
+                    <li>افتح src/messages/en.json</li>
+                    <li>أضف مشروع في work.projects</li>
+                    <li>كرر مع ar.json</li>
+                    <li>ضع صورة في public/images/</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Chapter 11 -->
+        <div id="ch11" class="section">
+            <h2>الفصل 11: حل المشاكل</h2>
+            
+            <div class="warning">
+                الصفحة بيضاء: تأكد من تثبيت التبعيات وتشغيل npm run dev
+            </div>
+            
+            <div class="warning">
+                الألوان مش شغالة: تأكد من darkMode: "class" في tailwind.config.ts
+            </div>
+            
+            <div class="warning">
+                الترجمة مش شغالة: تأكد من مسار الملفات في I18nProvider.tsx
+            </div>
+            
+            <div class="warning">
+                الأنيميشن مش شغالة: تأكد من "use client" في أعلى الملف
+            </div>
+        </div>
+
+        <!-- Chapter 12 -->
+        <div id="ch12" class="section">
+            <h2>الفصل 12: الموارد الإضافية</h2>
+            
+            <div class="card">
+                <h4>📚 روابط مفيدة</h4>
+                <ul>
+                    <li><a href="https://nextjs.org/docs" style="color: var(--primary);">Next.js Documentation</a></li>
+                    <li><a href="https://tailwindcss.com" style="color: var(--primary);">Tailwind CSS</a></li>
+                    <li><a href="https://www.framer.com/motion/" style="color: var(--primary);">Framer Motion</a></li>
+                    <li><a href="https://lucide.dev" style="color: var(--primary);">Lucide Icons</a></li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h4>⌨️ أوامر مفيدة</h4>
+                <pre><code>npm run dev      # تشغيل المشروع
+npm run build    # بناء المشروع
+npm run start    # تشغيل نسخة الإنتاج
+npm run lint     # فحص الأكواد</code></pre>
+            </div>
+            
+            <div class="card" style="text-align: center; margin-top: 40px;">
+                <h4>🎉 مبروك!</h4>
+                <p>أنت الآن تملك معرفة كاملة بهذا المشروع</p>
+                <p style="color: var(--primary); font-size: 1.2rem;">بالتوفيق! 🚀</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; padding: 30px; border-top: 1px solid var(--border);">
+            <p style="color: var(--muted);">تم إنشاء هذا الدليل بتاريخ: يوليو 2026</p>
+            <p style="color: var(--primary);">Portfolio Developer Guide v1.0</p>
+        </div>
+    </div>
+</body>
+</html>

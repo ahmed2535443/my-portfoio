@@ -1,0 +1,90 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "work": "Work",
+    "skills": "Skills",
+    "testimonials": "Testimonials",
+    "github": "GitHub",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "hero": {
+    "terminal": "portfolio@developer:~$",
+    "command1": "whoami",
+    "greeting": "Hi, I'm",
+    "name": "Ahmed Hany",
+    "role": "Full Stack Developer",
+    "subtitle": "Passionate about building web applications with React, Next.js, and modern technologies",
+    "cta": "View My Work",
+    "ctaSecondary": "Contact Me"
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "A passionate developer on a learning journey",
+    "description": "I'm a Full Stack Developer who is passionate about building web applications. I love learning new technologies and turning ideas into reality through code.",
+    "description2": "Currently focused on React, Next.js, and modern web technologies. I enjoy solving problems and continuously improving my skills.",
+    "stats": {
+      "experience": "Year Learning",
+      "projects": "Projects Done",
+      "courses": "Courses Completed"
+    }
+  },
+  "work": {
+    "title": "My Projects",
+    "subtitle": "Some of the projects I've worked on",
+    "viewProject": "View Project",
+    "viewCode": "View Code",
+    "projects": {
+      "project1": {
+        "title": "Portfolio Website",
+        "description": "A modern portfolio website built with Next.js and Tailwind CSS, featuring dark mode and bilingual support.",
+        "tags": ["React", "Next.js", "Tailwind"]
+      },
+      "project2": {
+        "title": "Educational Platform",
+        "description": "An e-learning platform with course management, student tracking, and interactive lessons.",
+        "tags": ["Next.js", "Node.js", "MongoDB"]
+      },
+      "project3": {
+        "title": "CRM System",
+        "description": "A customer relationship management system for managing contacts and leads. Currently in development.",
+        "tags": ["React", "CRM", "Coming Soon"]
+      }
+    }
+  },
+  "skills": {
+    "title": "Skills & Technologies",
+    "subtitle": "Technologies I work with"
+  },
+  "testimonials": {
+    "title": "What Clients Say",
+    "subtitle": "Feedback from people I've worked with",
+    "comingSoon": "Testimonials Coming Soon",
+    "comingSoonDesc": "I'm working hard to deliver great results. Testimonials from happy clients will appear here soon!"
+  },
+  "github": {
+    "title": "GitHub Activity",
+    "subtitle": "Check out my open source work and contributions",
+    "viewProfile": "View GitHub Profile"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Thoughts, tutorials, and insights",
+    "comingSoon": "Blog Coming Soon",
+    "comingSoonDesc": "I'm working on creating valuable content about web development. Stay tuned for articles and tutorials!"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Have a project in mind? Let's work together!",
+    "name": "Your Name",
+    "email": "Your Email",
+    "message": "Your Message",
+    "send": "Send Message",
+    "whatsapp": "Chat on WhatsApp",
+    "or": "or"
+  },
+  "footer": {
+    "copyright": "All rights reserved."
+  }
+}
