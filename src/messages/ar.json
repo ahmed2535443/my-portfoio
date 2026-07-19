@@ -47,9 +47,9 @@
         "tags": ["Next.js", "Node.js", "MongoDB"]
       },
       "project3": {
-        "title": "نظام CRM",
-        "description": "نظام إدارة علاقات العملاء لإدارة جهات الاتصال والعملاء المحتملين. حالياً قيد التطوير.",
-        "tags": ["React", "CRM", "Coming Soon"]
+        "title": "بورتفوليو شخصي",
+        "description": "موقع بورتفوليو شخصي بتصميم عصري نظيف، مبني بـ React و Next.js.",
+        "tags": ["React", "Next.js", "Tailwind"]
       }
     }
   },

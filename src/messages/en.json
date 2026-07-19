@@ -47,9 +47,9 @@
         "tags": ["Next.js", "Node.js", "MongoDB"]
       },
       "project3": {
-        "title": "CRM System",
-        "description": "A customer relationship management system for managing contacts and leads. Currently in development.",
-        "tags": ["React", "CRM", "Coming Soon"]
+        "title": "Second Portfolio",
+        "description": "A personal portfolio website with a clean modern design, built with React and Next.js.",
+        "tags": ["React", "Next.js", "Tailwind"]
       }
     }
   },

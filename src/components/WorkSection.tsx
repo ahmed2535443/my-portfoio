@@ -13,7 +13,6 @@ export function WorkSection() {
     { id: "all", label: "All" },
     { id: "portfolio", label: "Portfolio" },
     { id: "webapp", label: "Web App" },
-    { id: "coming", label: "Coming Soon" },
   ];
 
   const projects = [
@@ -30,21 +29,31 @@ export function WorkSection() {
       id: "project2",
       image: "/images/project2.PNG",
       gradient: "from-purple-500 to-pink-500",
-      tags: ["Next.js", "Node.js", "MongoDB"],
+      tags: ["React", "Next js", "tailwind"],
       category: "webapp",
-      liveUrl: "https://vercel.com/ahmed2535443s-projects/landing-nextjs",
+      liveUrl: "https://landing-nextjs-psi-six.vercel.app/",
       githubUrl: "https://github.com/ahmed2535443/landing-Next_js",
     },
     {
       id: "project3",
-      image: "/images/project3.svg",
+      image: "/images/port.png",
       gradient: "from-orange-500 to-red-500",
-      tags: ["React", "CRM", "Coming Soon"],
-      category: "coming",
-      liveUrl: "#",
-      githubUrl: "#",
-      comingSoon: true,
+      tags: ["React", "Next.js", "Tailwind"],
+      category: "portfolio",
+      liveUrl: "https://portofolio-num2.vercel.app/",
+      githubUrl: "https://github.com/ahmed2535443/portofolio-num2.git",
     },
+    {
+       id: "project4",
+      image: "/images/port.png",
+      gradient: "from-orange-500 to-red-500",
+      tags: ["React", "Next js", "tailwind"],
+      category: "coming",
+      liveUrl: "https://portofolio-num2.vercel.app/",
+      githubUrl: "https://github.com/ahmed2535443/portofolio-num2.git",
+      comingSoon: true,
+    }
+    
   ];
 
   const filteredProjects =
@@ -82,11 +91,10 @@ export function WorkSection() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => setActiveFilter(filter.id)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeFilter === filter.id
+              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeFilter === filter.id
                   ? "bg-accent text-accent-foreground"
                   : "bg-card border border-border text-muted hover:border-accent/50 hover:text-foreground"
-              }`}
+                }`}
             >
               {filter.label}
             </motion.button>
